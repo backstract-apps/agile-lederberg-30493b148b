@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: agile-lederberg-30493b148b-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-west-2-backstractelb-e4866f-coll-3e27f9e5e1f14a528b02b5a8f66029f9
+      backendRefs:
+        - name: agile-lederberg-30493b148b-srv
+          port: 80

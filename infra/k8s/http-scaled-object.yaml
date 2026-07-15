@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agile-lederberg-30493b148b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-e4866f-coll-3e27f9e5e1f14a528b02b5a8f66029f9/ # e.g. /infallible-naveen-... agile-lederberg-30493b148b/
+  scaleTargetRef:
+    name: agile-lederberg-30493b148b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agile-lederberg-30493b148b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
